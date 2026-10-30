@@ -72,6 +72,20 @@ cd <skill-dir> && bun install   # lock 기준 정합. 이미 일치하면 ~0.1�
 
 Base 우선순위: `--base` CLI > `bases.json` default > `AIRTABLE_BASE_ID` env
 
+### 2-1. 베이스가 아직 없으면 — 봇이 만든다
+
+베이스는 사람이 화면에서 안 만들어도 된다. **워크스페이스 ID**(에어테이블 왼쪽 메뉴에서 워크스페이스를 열었을 때 주소의 `wsp…`)만 받아서 `.env`에 `AIRTABLE_WORKSPACE_ID=wsp…`로 두고:
+
+```bash
+bun run scripts/create-base.ts --name "내 행사" --tables @tables.json --save
+```
+
+- `tables.json` = 표 배열. **첫 칸이 대표 칸**(링크 칸 안 됨). 다른 표를 잇는 칸은 `{"type":"multipleRecordLinks","options":{"linkedTable":"<표 이름>"}}` — 스크립트가 베이스를 먼저 만들고 표 ID를 받아 링크 칸을 붙인다(에어테이블이 베이스 만들 때 링크를 같이 못 받아서)
+- `--save` = 새 베이스 ID를 스킬 `.env`의 `AIRTABLE_BASE_ID`로 저장. 그다음 `sync-schema.ts`
+- 먼저 `--dry-run`으로 보낼 모양만 볼 수 있다
+- 토큰 권한: `schema.bases:write` + 토큰 Access에 그 워크스페이스(또는 「All current and future bases in all current and future workspaces」). 403 `INVALID_PERMISSIONS_OR_MODEL_NOT_FOUND`면 거의 이 둘이거나 워크스페이스 ID 오타
+- 에어테이블 API로는 **베이스를 지울 수 없다.** 잘못 만들면 사람이 화면에서 지운다
+
 ### 3. 스키마 확인
 
 ```bash
@@ -101,6 +115,7 @@ bun run sync-schema.ts --list       # 설정된 bases 목록
 | 수정 | `update.ts` | `--table Users --records '[{"id":"recXXX","fields":{...}}]'` |
 | 삭제 | `delete.ts` | `--table Users --ids '["recXXX"]' --confirm` |
 | 필드 추가 | `create-field.ts` | `--table Users --field '{"name":"등급","type":"singleSelect"}'` |
+| 베이스 만들기 | `create-base.ts` | `--name "내 행사" --tables @tables.json --save` (2-1 참고) |
 
 스크립트 경로: 이 스킬의 `scripts/` 폴더 (상대경로 사용)
 
