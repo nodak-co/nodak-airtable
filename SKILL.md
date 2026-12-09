@@ -18,6 +18,11 @@ description: SDK 스크립트 기반 Airtable CRUD·스키마 관리 + 관계형
 
 ## 설치 직후 / 처음 쓸 때 — 이 순서로 시작한다
 
+0. **받자마자 봇이 알아서 할 준비 — 주인에게 묻지 않는다**
+   - 이 스킬은 오픈클로 **워크스페이스의 `skills/nodak-airtable`** 에 둔다 (README의 `~/.claude/skills`는 클로드코드를 혼자 쓸 때 위치)
+   - `bun`(이 스킬을 돌리는 실행 프로그램)이 없으면 먼저 깐다: `command -v bun || npm install -g bun` — 윈도우 봇도 우분투 안에 살아서 똑같다. PowerShell 안내는 쓰지 않는다
+   - 스킬 폴더에서 `bun install` (아래 「의존성 정합」)
+
 1. `.env` 확인 (아래 1번). **비어 있으면** [references/setup-guide.md](references/setup-guide.md) 순서대로 사람에게 한 단계씩 안내한다 — 가입 → 베이스 만들기 → 빌더 허브에서 토큰 발급 → 봇에게 전달
 2. 연결되면 `sync-schema.ts`로 확인하고 테이블 목록을 보여준다
 3. 베이스가 비어 있으면(테이블 없음 또는 기본 `Table 1`뿐) **먼저 묻는다**:
@@ -38,7 +43,9 @@ cat <skill-dir>/.env 2>/dev/null | sed 's/=.*/=<set>/'   # 값은 절대 화면�
 
 없으면 → [references/setup-guide.md](references/setup-guide.md) (가입부터 토큰 전달까지 사람이 할 4단계)
 
-**사용자가 채팅으로 토큰(`pat...`)을 주면** — 그 값을 `<skill-dir>/.env`에 아래 형식으로 저장하고, 답장에 토큰을 다시 적지 말 것. 저장 후 "붙여넣은 메시지는 지워달라"고 안내한다.
+**토큰은 채팅으로 받지 않는다 — 파일을 열어 준다.** 주인이 "토큰 넣을게"라고 하면 `<skill-dir>/.env`를 아래 두 줄(값은 빈 채)로 만들고, **주인 컴퓨터의 편집기(맥 텍스트 편집기 `open -e`, 윈도우 봇은 `notepad.exe "$(wslpath -w <경로>)"`)로 열어 준다.** 주인이 `=` 뒤에 붙여넣고 저장하면, 값은 보여주지 말고 두 줄이 채워졌는지·줄 끝 `\r`이 없는지만 확인한다(있으면 지운다).
+
+주인이 그래도 채팅에 토큰을 붙였으면 — 저장은 하되 답장에 토큰을 다시 적지 말고, "붙여넣은 메시지는 지워 주고, 실습이 끝나면 토큰을 새로 발급하자"고 안내한다.
 
 ```
 AIRTABLE_API_KEY=patXXXXXXXXXXXXXX.XXXXXXXX...
