@@ -22,12 +22,26 @@ Claude Code에서 Airtable을 쓰는 방법은 크게 두 가지입니다:
 
 ### 1. 스킬 설치
 
-**맥 (Terminal):**
+**오픈클로(OpenClaw) 봇에 설치 — 봇에게 시키는 경우 이 방법:**
+
+```bash
+# 봇 워크스페이스의 skills/nodak-airtable 로 들어간다
+openclaw skills install git:nodak-co/nodak-airtable
+
+# 의존성 설치 (기본 워크스페이스 기준 경로)
+cd ~/.openclaw/workspace/skills/nodak-airtable
+bun install
+```
+
+> 봇 여럿이 같이 쓰게 하려면 `--global`을 붙인다 → `~/.openclaw/skills/nodak-airtable`에 깔린다.
+> 오픈클로는 기본으로 `~/.claude/skills`를 읽지 않는다. 아래 클로드코드 방법으로 깔면 봇이 이 스킬을 못 볼 수 있다.
+
+**클로드코드(Claude Code)에 설치 — 맥 (Terminal):**
 
 ```bash
 # Claude Code 스킬 폴더에 클론
 cd ~/.claude/skills
-git clone https://github.com/daht-mad/nodak-airtable.git
+git clone https://github.com/nodak-co/nodak-airtable.git
 
 # 의존성 설치
 cd nodak-airtable
@@ -36,7 +50,7 @@ bun install
 
 > **Bun이 없다면?** → `curl -fsSL https://bun.sh/install | bash`
 
-**윈도우 (PowerShell):**
+**클로드코드(Claude Code)에 설치 — 윈도우 (PowerShell):**
 
 ```powershell
 # Bun 설치 (없다면. 설치 후 PowerShell 창을 새로 연다)
@@ -45,7 +59,7 @@ irm bun.sh/install.ps1 | iex
 # Claude Code 스킬 폴더에 클론
 mkdir -Force $env:USERPROFILE\.claude\skills
 cd $env:USERPROFILE\.claude\skills
-git clone https://github.com/daht-mad/nodak-airtable.git
+git clone https://github.com/nodak-co/nodak-airtable.git
 
 # 의존성 설치
 cd nodak-airtable
@@ -55,7 +69,7 @@ bun install
 > **git이 없다면?** 클론 대신 ZIP으로 받는다:
 > ```powershell
 > cd $env:USERPROFILE\.claude\skills
-> iwr https://github.com/daht-mad/nodak-airtable/archive/refs/heads/main.zip -OutFile skill.zip
+> iwr https://github.com/nodak-co/nodak-airtable/archive/refs/heads/main.zip -OutFile skill.zip
 > Expand-Archive skill.zip -DestinationPath .
 > Rename-Item nodak-airtable-main nodak-airtable
 > Remove-Item skill.zip
