@@ -15,6 +15,7 @@
  */
 
 import { resolve, dirname } from 'path'
+import { paintChoices } from './lib/paint'
 import { fileURLToPath } from 'url'
 import {
   createField,
@@ -114,6 +115,7 @@ async function main() {
   let fieldConfig: FieldConfig
   try {
     fieldConfig = JSON.parse(args.field as string)
+    paintChoices(fieldConfig)
     if (!fieldConfig.name || typeof fieldConfig.name !== 'string') {
       exitWithError('Field must have a "name" string property')
     }

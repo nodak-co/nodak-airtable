@@ -5,6 +5,7 @@
  */
 
 import './lib/load-env'
+import { paintChoices } from './lib/paint'
 
 const args = process.argv.slice(2);
 
@@ -30,6 +31,7 @@ if (!apiKey) {
 }
 
 const fields = JSON.parse(fieldsJson);
+paintChoices(fields);
 
 async function createTable() {
   const response = await fetch(`https://api.airtable.com/v0/meta/bases/${baseId}/tables`, {
