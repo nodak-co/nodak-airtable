@@ -264,3 +264,6 @@ nodak-airtable/
 ## License
 
 MIT
+
+## 선택지 자동 색칠 (2026-12-21)
+`create-table.ts`·`create-field.ts`가 singleSelect/multipleSelects 선택지에 색이 없으면 팔레트를 돌려 가며 자동으로 입힌다(`scripts/lib/paint.ts`). 색 없이 만들면 전부 회색이 되고, 만든 뒤에는 API로 색을 못 바꾸기 때문. 기존에 지정한 색은 건드리지 않는다.
